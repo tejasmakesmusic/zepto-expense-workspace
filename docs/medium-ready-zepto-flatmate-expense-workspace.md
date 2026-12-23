@@ -12,7 +12,7 @@ In a typical bachelor flat setup, this is what happens:
 
 This workspace solves that pain by turning Zepto order data into a local, reviewable expense dataset.
 
-![Zepto dashboard overview](blog-assets/screenshots/01-overview-home.png)
+![Zepto dashboard overview](blog-assets/screenshots/overview.png)
 
 ## Why shared-living expense tracking becomes messy
 
@@ -43,47 +43,35 @@ The workspace is local-first and opinionated around review:
 4. Surface exceptions (mismatches, missing invoice, manual follow-up).
 5. Tag split metadata and export a settlement-ready output.
 
-![Orders list and filters](blog-assets/screenshots/02-orders.png)
-
 ## What changed in practice
 
 ### 1) You see everything in one view
 The dashboard gives a single place for in-scope orders, invoice state, statuses, and split readiness.
 
-![Order view with detail drawer](blog-assets/screenshots/03-orders-with-drawer.png)
-
 ### 2) Exceptions are no longer a WhatsApp argument
 Missing invoices, cancellations, and mismatches are highlighted first so they can be resolved quickly.
 
-![Exceptions queue](blog-assets/screenshots/04-exceptions.png)
+![Exceptions queue](blog-assets/screenshots/exceptions.png)
 
 ### 3) Workbench queues make decisions explicit
 You can mark review status, request retry, or flag manual follow-up directly on issue cards.
-
-![Workbench review queue](blog-assets/screenshots/05-workbench.png)
 
 ### 4) Line-item tagging fixes “partial shared” confusion
 Some groceries are personal, some shared, some excluded.  
 Tagging at line-item level keeps this explicit and auditable.
 
-![Line-item table](blog-assets/screenshots/06-line-items.png)
-
-![Line-item editor](blog-assets/screenshots/07-line-items-editor.png)
-
 ### 5) AI assistance is optional and review-first
 Optional AI actions can suggest categories, anomalies, and monthly summaries — but results are always staged for review before applying.
 
-![AI actions panel](blog-assets/screenshots/08-ai-assistant.png)
+![AI actions panel](blog-assets/screenshots/ai-assistant.png)
 
 ### 6) Split-ready output is easier to trust
 Once review is done, you can focus on items ready for settlement.
 
-![Split review](blog-assets/screenshots/09-split-review.png)
+![Split review](blog-assets/screenshots/split-review.png)
 
 ### 7) Source transparency is visible
 You can inspect linked artifacts, row counts, and generated files directly from the workspace.
-
-![Data sources and links](blog-assets/screenshots/10-data-sources.png)
 
 ## Why this is better than shared spreadsheets
 
