@@ -2,6 +2,7 @@
   "name": "zepto-expense-workspace",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Local Zepto invoice downloader, parser, reconciliation workflow, and review dashboard.",
   "scripts": {
     "demo": "node scripts/serve_demo.js",

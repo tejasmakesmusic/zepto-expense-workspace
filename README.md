@@ -114,3 +114,7 @@ Review `docs/DATA_PRIVACY.md` before publishing a repo or sharing a ZIP.
 - `docs/ARCHITECTURE.md` for how the modules fit together
 - `docs/DATA_PRIVACY.md` for what not to commit or share
 - `AGENTS.md` for LLM/code-agent orientation
+
+## Licence
+
+[MIT](LICENSE). Use it for anything, as long as you keep the copyright notice.
