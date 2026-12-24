@@ -44,8 +44,10 @@ function toWorkspaceRelativePath(filePath, baseDir) {
   if (!filePath || !baseDir) {
     return "";
   }
-  const relativePath = path.relative(baseDir, filePath);
-  if (!relativePath || relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+  // Data made on Windows keeps its C:\\ paths, so read those the Windows way on any computer.
+  const pathStyle = /^[A-Za-z]:[\\/]/.test(filePath) ? path.win32 : path;
+  const relativePath = pathStyle.relative(baseDir, filePath);
+  if (!relativePath || relativePath.startsWith("..") || pathStyle.isAbsolute(relativePath)) {
     return "";
   }
   return relativePath.replace(/\\/g, "/");

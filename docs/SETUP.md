@@ -15,24 +15,26 @@ Recommended baseline:
 
 From the repository root:
 
-```powershell
-npm.cmd install
-python -m pip install -r requirements-dev.txt
+```bash
+npm install
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
 ```
 
-On macOS or Linux, replace `npm.cmd` with `npm`.
+On Windows, use `python` instead of `python3`, and `.venv\Scripts\python` instead of `.venv/bin/python`. The npm scripts find the `.venv` by themselves.
 
 ## Check The Install
 
-```powershell
-npm.cmd run test:js
-python -m pytest scripts/tests
+```bash
+npm run test:js
+npm run test:py
 ```
 
 ## Start The Dashboard
 
-```powershell
-npm.cmd run serve
+```bash
+npm run demo    # invented orders
+npm run serve   # your own orders
 ```
 
 Then open `http://127.0.0.1:4317`.
@@ -49,7 +51,7 @@ npm.cmd run workflow
 
 If you have an older analysis workbook and want its sheets included in the generated workbook:
 
-```powershell
+```bash
 python scripts/export_existing_workbook.py "C:\path\to\existing-workbook.xlsx"
 python scripts/build_zepto_expense_workbook.py
 ```

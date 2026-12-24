@@ -50,11 +50,11 @@ function contentType(filePath) {
   }
 }
 
-function getProjectPaths(baseDir) {
+function getProjectPaths(baseDir, webBaseDir = baseDir) {
   return {
     baseDir,
     outputsDir: path.join(baseDir, "outputs"),
-    webDir: path.join(baseDir, "web", "zepto-workspace"),
+    webDir: path.join(webBaseDir, "web", "zepto-workspace"),
     annotationsPath: path.join(baseDir, "outputs", "zepto_review_annotations.json"),
   };
 }
@@ -284,13 +284,20 @@ async function handleApiRequest(req, res, url, paths, syncManager) {
 function createWorkspaceServer({
   baseDir = path.resolve(__dirname, ".."),
   workflowScript,
+  webBaseDir = baseDir,
+  demo = false,
   syncManager = createSyncManager({ baseDir, workflowScript }),
 } = {}) {
-  const paths = getProjectPaths(baseDir);
+  const paths = getProjectPaths(baseDir, webBaseDir);
 
   return http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, "http://127.0.0.1");
+
+      if (demo && req.method === "POST" && url.pathname === "/api/sync/start") {
+        json(res, 409, { error: "This is the demo. Run npm run serve to sync your own orders." });
+        return;
+      }
 
       if (await handleApiRequest(req, res, url, paths, syncManager)) {
         return;

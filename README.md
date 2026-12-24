@@ -4,51 +4,70 @@ A local workflow for downloading Zepto order invoices, parsing invoice line item
 
 The project is designed to run on a local machine because Zepto login and invoice downloads require an authenticated browser session. It keeps personal PDFs, browser profiles, and generated reports out of Git by default.
 
-## What You Need
+![The dashboard showing the demo orders](docs/demo.png)
 
-- Windows, macOS, or Linux with a desktop browser
-- Node.js 20 or newer
+## Try It In A Minute
+
+You only need [Node.js](https://nodejs.org) 20 or newer. No Zepto account, no login.
+
+```bash
+git clone https://github.com/tejasmakesmusic/zepto-expense-workspace.git
+cd zepto-expense-workspace
+npm install
+npm run demo
+```
+
+Open `http://127.0.0.1:4317`. You'll see 24 invented orders, including a few that went wrong: amounts that don't match, a missing invoice and a failed download.
+
+## Use It With Your Own Orders
+
+You also need:
+
 - Python 3.12 or newer
-- Google Chrome installed
-- A Zepto account with access to `https://www.zepto.com/account/orders`
-- Git, if you want to version or publish your changes
+- Google Chrome
+- A Zepto account
 
-PowerShell note: if Windows blocks `npm`, use `npm.cmd` in the commands below.
+Set up Python once:
 
-## Quick Start
-
-```powershell
-npm.cmd install
-python -m pip install -r requirements-dev.txt
-npm.cmd run test
-npm.cmd run serve
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Open `http://127.0.0.1:4317` for the local dashboard.
-
-To run the full data workflow:
+On Windows:
 
 ```powershell
-npm.cmd run workflow
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-The workflow opens a Chrome window. Log into Zepto if prompted and leave the browser available while it collects order links and invoices.
+Then collect your orders and open the dashboard:
+
+```bash
+npm run workflow
+npm run serve
+```
+
+A Chrome window opens. Log into Zepto if it asks, and leave the window open while it collects your orders. Everything stays on your computer.
+
+If PowerShell blocks `npm`, type `npm.cmd` instead.
 
 If you already have PDFs in `invoices/` and only want to rebuild parsed outputs:
 
-```powershell
-npm.cmd run workflow:skip-download
+```bash
+npm run workflow:skip-download
 ```
 
 ## Main Commands
 
+- `npm run demo` opens the dashboard with invented orders.
 - `npm run download` opens Chrome, collects Zepto orders, downloads missing invoice PDFs, and captures HTML fallback pages when needed.
 - `npm run parse` reads `invoices/*.pdf` and writes parsed line item JSON/CSV files.
 - `npm run reconcile` joins the order ledger, download summary, parsed invoices, and fallback records.
 - `npm run workbook` builds `outputs/zepto_expense_split_ready.xlsx`.
 - `npm run workflow` runs download, parse, reconcile, and workbook generation end to end.
 - `npm run serve` starts the local dashboard at `http://127.0.0.1:4317`.
-- `npm run test` runs JavaScript and Python tests.
+- `npm test` runs the JavaScript and Python tests. Install `requirements-dev.txt` first.
 
 ## Optional AI Features
 

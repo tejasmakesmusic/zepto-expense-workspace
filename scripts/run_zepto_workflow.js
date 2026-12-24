@@ -2,6 +2,8 @@ const path = require("path");
 const fs = require("fs");
 const { spawn } = require("child_process");
 
+const { findPython } = require("./run_python");
+
 const ROOT = path.resolve(__dirname, "..");
 const NODE = process.execPath;
 
@@ -23,7 +25,7 @@ function findBundledPython() {
   return fs.existsSync(candidate) ? candidate : "";
 }
 
-const PYTHON = process.env.PYTHON || findBundledPython() || "python";
+const PYTHON = process.env.PYTHON || findBundledPython() || findPython() || "python";
 
 function runStep(label, command, args) {
   return new Promise((resolve, reject) => {

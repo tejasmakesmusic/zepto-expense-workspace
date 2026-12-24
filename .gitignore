@@ -16,6 +16,9 @@ invoices/
 outputs/
 work/
 
+# Invented data written by npm run demo
+demo/
+
 # Runtime state
 .superpowers/
 docs/superpowers/

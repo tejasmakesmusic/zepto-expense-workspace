@@ -13,12 +13,11 @@ This is a local-first Zepto invoice and expense review workspace. The valuable s
 
 Use these from the repository root:
 
-```powershell
-npm.cmd run test:js
-python -m pytest scripts/tests
+```bash
+npm test
 ```
 
-If `npm` is not blocked in the shell, `npm run ...` is fine too.
+If PowerShell blocks `npm`, use `npm.cmd`.
 
 ## Project Shape
 
@@ -27,6 +26,7 @@ If `npm` is not blocked in the shell, `npm run ...` is fine too.
 - `scripts/extract_zepto_invoices.py` parses PDFs into invoice rows.
 - `scripts/reconcile_zepto_data.js` produces reconciled order rows.
 - `scripts/build_zepto_expense_workbook.py` exports the workbook.
+- `scripts/serve_demo.js` opens the dashboard with invented orders, written to `demo/`.
 - `scripts/serve_zepto_workspace.js` exposes the dashboard API and static assets.
 - `web/zepto-workspace/` renders the browser UI without a frontend build step.
 
